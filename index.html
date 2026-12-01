@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Habit Streak Tracker</title>
+<style>
+body{font-family:Arial;background:#ecfdf5;padding:25px}
+main{max-width:450px;margin:auto;background:white;padding:25px;border-radius:12px}
+button{width:100%;padding:13px;margin:10px 0;background:#059669;color:white;border:0;border-radius:7px;cursor:pointer}
+.stat{background:#d1fae5;padding:15px;margin:12px 0;border-radius:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Habit Streak Tracker</h1>
+<input id="habit" placeholder="Enter your daily habit">
+<button id="save">Save Habit</button>
+<div class="stat">
+<h3 id="name">No habit selected</h3>
+<p id="streak">Current streak: 0 days</p>
+<p id="last">Last completed: Not yet</p>
+</div>
+<button id="complete">Complete Today's Habit</button>
+<p id="message"></p>
+</main>
+<script>
+const habit=document.getElementById("habit");
+const name=document.getElementById("name");
+const streak=document.getElementById("streak");
+const last=document.getElementById("last");
+const message=document.getElementById("message");
+let data=JSON.parse(localStorage.getItem("habitData")||"null");
+
+function today(){
+return new Date().toISOString().slice(0,10);
+}
+function previousDay(date){
+const d=new Date(date+"T12:00:00Z");
+d.setUTCDate(d.getUTCDate()-1);
+return d.toISOString().slice(0,10);
+}
+function calculate(){
+if(!data||!data.dates.length)return 0;
+const dates=[...new Set(data.dates)].sort().reverse();
+let current=0;
+let expected=today();
+if(dates[0]!==expected&&dates[0]!==previousDay(expected))return 0;
+for(const date of dates){
+if(date===expected){
+current++;
+expected=previousDay(expected);
+}else if(date<expected)break;
+}
+return current;
+}
+function render(){
+name.textContent=data?data.name:"No habit selected";
+streak.textContent="Current streak: "+calculate()+" days";
+last.textContent="Last completed: "+(data?.dates.at(-1)||"Not yet");
+}
+document.getElementById("save").onclick=()=>{
+const value=habit.value.trim();
+if(!value)return;
+data={name:value,dates:data?.dates||[]};
+localStorage.setItem("habitData",JSON.stringify(data));
+habit.value="";
+message.textContent="Habit saved.";
+render();
+};
+document.getElementById("complete").onclick=()=>{
+if(!data){
+message.textContent="Save a habit first.";
+return;
+}
+if(data.dates.includes(today())){
+message.textContent="Today's habit is already completed.";
+return;
+}
+data.dates.push(today());
+localStorage.setItem("habitData",JSON.stringify(data));
+message.textContent="Great work! Today's habit is completed.";
+render();
+};
+render();
+</script>
+</main>
+</body>
+</html>
