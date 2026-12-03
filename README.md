@@ -10,3 +10,5 @@ A simple application for tracking habit streaks.
 
 ## Purpose
 To encourage consistent daily habits.
+## Usage
+Mark completed habits each day and monitor your consistency.
