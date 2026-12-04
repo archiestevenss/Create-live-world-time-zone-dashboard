@@ -12,3 +12,5 @@ A simple application for tracking habit streaks.
 To encourage consistent daily habits.
 ## Usage
 Mark completed habits each day and monitor your consistency.
+## Example
+Compare the local time in London and Dhaka.
