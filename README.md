@@ -14,3 +14,5 @@ To encourage consistent daily habits.
 Mark completed habits each day and monitor your consistency.
 ## Example
 Compare the local time in London and Dhaka.
+## Project Goals
+Encourage consistency through daily habit tracking.
