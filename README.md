@@ -16,3 +16,6 @@ Mark completed habits each day and monitor your consistency.
 Compare the local time in London and Dhaka.
 ## Project Goals
 Encourage consistency through daily habit tracking.
+## Key Benefits
+- Consistent habit monitoring
+- Clear progress records
