@@ -19,3 +19,5 @@ Encourage consistency through daily habit tracking.
 ## Key Benefits
 - Consistent habit monitoring
 - Clear progress records
+## Future Improvements
+- Add longest streak statistics.
