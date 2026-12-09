@@ -21,3 +21,5 @@ Encourage consistency through daily habit tracking.
 - Clear progress records
 ## Future Improvements
 - Add longest streak statistics.
+## Usage Tips
+Consider daylight saving time when comparing locations.
